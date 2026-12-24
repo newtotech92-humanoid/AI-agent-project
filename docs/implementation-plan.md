@@ -313,14 +313,14 @@ gantt
 - [x] **Dependencies:** dashboard-only `requirements.txt` (Pydantic, PyYAML, python-dotenv, Jinja2, MCP, tzdata; about 68 MB installed). `.vercelignore` leaves out `pyproject.toml`, `runs/`, `data/`, `tests/`, and so on. The tone rule moved to `pulse/themes/tone.py`, so the dashboard never imports numpy, scikit-learn, or pandas (enforced by a test).
 - [x] **Data & publish state storage:** `python -m pulse export-dashboard --week <week>` copies a validated week into `deploy_data/runs/<week>/` (read via `PULSE_RUNS_DIR`). Publish records and a per-week lock (`SET NX EX 120`) live in Upstash Redis through its REST API (`pulse/dashboard/state.py`, `KV_REST_API_URL`/`KV_REST_API_TOKEN`). Until Redis has a record for a week, the exported `publish.json` is the starting point. Locally, it still uses `runs/<week>/publish.json`.
 - [x] **Access control:** Host allow-list (`DASHBOARD_ALLOWED_HOSTS` plus the Vercel deployment URLs). Optional HTTP Basic auth (`DASHBOARD_USER`/`DASHBOARD_PASSWORD`, constant-time compare). `X-Pulse-Request: 1` is still required on POSTs, along with `no-store`, `nosniff`, `no-referrer`, and `X-Frame-Options: DENY`. Internal errors return a generic message. Vercel Deployment Protection is a manual project setting (see the runbook).
-- [ ] **Environment variables:** set `MCP_API_KEY`, `PULSE_DOC_ID`, `PULSE_RECIPIENT`, `PULSE_RUNS_DIR`, the Upstash credentials, and the auth/host variables in Vercel Project Settings (see [deployment.md §5](./deployment.md#5-environment-variables)).
-- [ ] **Deploy & smoke test:** deploy to Vercel, open the live URL, verify `2026-W51` renders with real data, and test both publish buttons (including idempotent re-clicks and error handling).
+- [x] **Environment variables:** the deployment runs **read-only**: only `PULSE_RUNS_DIR=deploy_data/runs` is set, so no secrets live on Vercel. Without `MCP_API_KEY` the publish endpoints return 403 and the buttons are disabled. Publishing happens locally or in the weekly GitHub Actions job (see [deployment.md §5](./deployment.md#5-environment-variables)).
+- [x] **Deploy & smoke test:** live at https://ai-agent-project-mauve.vercel.app/. `2026-W51` renders with real data and its published status. Fixed on the way: Vercel rewrites pass the original path in `__path`, and `.vercelignore` entries are anchored so `pulse/dashboard/templates/` is uploaded.
 
 **Exit criteria**
 - [x] `tests/test_dashboard_deploy.py` passes (WSGI routes, host/auth/header guards, Redis state and lock with a fake, snapshot export, no ML imports). A local simulation with a clean `requirements.txt`-only venv and a read-only copy of the deploy files renders `2026-W51`.
-- [ ] The dashboard is live on Vercel and renders the latest week's pulse matching the Stitch design.
-- [ ] Both publish buttons work against the hosted MCP server (`https://google-workspace-mcp-1hcm.onrender.com`) without duplicating the doc section or Gmail draft.
-- [ ] Unauthorized requests to publish endpoints are rejected, and no email address or secret appears in the page HTML or client bundle.
+- [x] The dashboard is live on Vercel and renders the latest week's pulse matching the Stitch design.
+- [ ] Both publish buttons work against the hosted MCP server (`https://google-workspace-mcp-1hcm.onrender.com`) without duplicating the doc section or Gmail draft. (Verified locally; the Vercel deployment is intentionally read-only.)
+- [x] Unauthorized requests to publish endpoints are rejected, and no email address or secret appears in the page HTML or client bundle.
 
 ---
 
@@ -329,13 +329,13 @@ gantt
 **Goal:** make it reliable to run every week and easy for others to use.
 
 **Tasks**
-- [ ] **Error handling** for every case in [architecture §9](./architecture.md#9-error-handling--resilience): empty sources, too few reviews, LLM schema failures, missing MCP tools.
-- [ ] **Observability:** per-stage durations, counts, and LLM token and cost totals in `manifest.json`. An optional week-over-week trend line in the pulse header.
-- [ ] **Scheduling:** a Windows Task Scheduler entry (or cron/CI) every Monday at 09:00 IST that runs `python -m pulse run` after the latest Play Store export is placed in `data/raw/play/`.
-- [ ] **Golden tests** for prompts, using cached LLM responses to catch regressions when prompts change.
-- [ ] **Integration test:** a full dry run on the 500-review synthetic fixture in CI.
-- [ ] **README.md:** setup, MCP server configuration, how to get a Play Store export, running a dry run or a full run, and troubleshooting.
-- [ ] **Security review:** confirm `data/raw/` and `runs/` are git-ignored, `.env` is never committed, and the Gmail MCP server has the narrowest permissions possible.
+- [x] **Error handling** for every case in [architecture §9](./architecture.md#9-error-handling--resilience): empty sources are logged and noted in the manifest, and ingest fails unless one source has at least `window.min_reviews` (50) in-window reviews. Clean fails with per-filter counts if every review is dropped. Fewer than 30 reviews skips k-means refinement (Phase 4). LLM schema failures re-ask twice, then fail the stage. Missing MCP tools fail the step and mark `PartiallyPublished`/`Failed` (Phase 7). After a failure the CLI prints the `--from-stage` command to resume.
+- [x] **Observability:** per-stage durations and counts, plus a run `summary` in `manifest.json` (reviews, themes, words, LLM calls, cache hits, tokens, estimated cost from `llm.price_*_per_mtok`) and the prompt version and model in `versions`. The CLI prints the totals. The week-over-week line in the pulse header shows the average-rating change; per-theme share trends are deferred to Phase 10.
+- [x] **Scheduling:** GitHub Actions instead of a desktop scheduler. `.github/workflows/weekly-pulse.yml` runs every Monday at 09:00 IST (`30 3 * * 1` UTC): `python -m pulse fetch`, then `python -m pulse run` for the last complete week (`python -m pulse week --previous`), then commits the dashboard snapshot (`deploy_data/`) so Vercel redeploys. Secrets come from repository secrets. `runs/` persists in the private Actions cache, with publish state recovered from `deploy_data/` if the cache expired. Manual runs can pick a week and a dry run.
+- [x] **Golden tests** for prompts (`tests/test_golden_prompts.py`): a recorded `gpt-oss-120b` reply for `actions.v2` is replayed through the gateway cache with no network. A prompt change fails the rendered-prompt check until it is re-recorded (`tests/golden/record.py`, `UPDATE_GOLDEN=1`).
+- [x] **Integration test:** `tests/test_integration.py` runs a full CLI dry run on the 500-review synthetic fixture. `.github/workflows/ci.yml` runs lint and all tests on every push and pull request.
+- [x] **README.md:** setup, MCP server configuration, getting Play Store reviews, dry and full runs, the GitHub schedule, tests, and troubleshooting.
+- [x] **Security review:** `tests/test_security.py` checks that `.env`, `data/raw/`, `runs/` and `.vercel/` are git-ignored and untracked, `.env.example` has no values, `mcp.json` has no hard-coded token, and workflows declare least-privilege permissions and read secrets only from repository secrets. The dashboard snapshot no longer contains the recipient address. Narrowing the MCP server's Google scopes is a setting on the server (see the README).
 
 **Outputs:** production-ready weekly pipeline and docs.
 

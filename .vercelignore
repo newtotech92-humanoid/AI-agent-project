@@ -18,5 +18,7 @@ __pycache__/
 /prompts/
 /templates/
 /stitch_groww_review_pulse_dashboard/
+/.github/
+/README.md
 # Keep Vercel on requirements.txt (dashboard only) instead of the full pipeline dependencies.
 /pyproject.toml

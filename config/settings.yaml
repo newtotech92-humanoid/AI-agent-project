@@ -6,6 +6,7 @@ app:
 
 window:
   weeks: 10            # allowed 8..12
+  min_reviews: 50      # fail ingest unless at least one source has this many in-window reviews
 
 clean:
   min_words: 8         # discard reviews with fewer than 8 words
@@ -100,6 +101,10 @@ llm:
   response_format: json_schema   # json_schema | json_object
   timeout_seconds: 60
   cache: true                    # cache responses in runs/.cache/llm/
+  # USD per 1M tokens, only for the cost estimate in manifest.json. Check the provider's
+  # current pricing page; set both to 0 to hide the estimate.
+  price_input_per_mtok: 0.15
+  price_output_per_mtok: 0.75
 
 paths:
   raw_dir: data/raw

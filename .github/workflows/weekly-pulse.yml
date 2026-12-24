@@ -1,0 +1,169 @@
+name: Weekly pulse
+
+# Every Monday 09:00 IST (03:30 UTC): download public Play Store reviews, build last week's
+# pulse, publish it to Google Docs + a Gmail draft via the MCP server, and commit the
+# dashboard snapshot (deploy_data/) so Vercel redeploys with the new week.
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "ISO week, e.g. 2026-W51 (empty = last complete week, IST)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run: build the pulse but don't publish or update the dashboard"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit deploy_data/ (the dashboard snapshot)
+
+concurrency:
+  group: weekly-pulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MCP_API_KEY: ${{ secrets.MCP_API_KEY }}
+      PULSE_DOC_ID: ${{ secrets.PULSE_DOC_ID }}
+      PULSE_RECIPIENT: ${{ secrets.PULSE_RECIPIENT }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+      LOG_LEVEL: INFO
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: pip install -e ".[llm]"
+
+      - name: Check secrets
+        run: |
+          missing=()
+          [ -n "$GROQ_API_KEY" ] || missing+=(GROQ_API_KEY)
+          if [ "$DRY_RUN" != "true" ]; then
+            for v in MCP_API_KEY PULSE_DOC_ID PULSE_RECIPIENT; do
+              [ -n "${!v}" ] || missing+=("$v")
+            done
+          fi
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing repository secrets: ${missing[*]} (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+
+      - name: Pick week
+        id: week
+        env:
+          WEEK_INPUT: ${{ inputs.week }}
+        run: |
+          WEEK="${WEEK_INPUT:-$(python -m pulse week --previous)}"
+          if ! [[ "$WEEK" =~ ^[0-9]{4}-W[0-9]{2}$ ]]; then
+            echo "::error::Invalid week '$WEEK' (expected YYYY-Www)"
+            exit 1
+          fi
+          echo "week=$WEEK" >> "$GITHUB_OUTPUT"
+          echo "Reporting on $WEEK"
+
+      # runs/ keeps publish.json (never publish a week twice), the LLM cache, and last week's
+      # reviews for week-over-week deltas. It holds only redacted data and stays in the
+      # repository's private Actions cache; it is never committed.
+      - name: Restore run history
+        uses: actions/cache/restore@v4
+        with:
+          path: runs
+          key: pulse-runs-${{ github.run_id }}
+          restore-keys: pulse-runs-
+
+      - name: Recover publish state from the dashboard snapshot
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          if [ -f "deploy_data/runs/$WEEK/publish.json" ] && [ ! -f "runs/$WEEK/publish.json" ]; then
+            mkdir -p "runs/$WEEK"
+            cp "deploy_data/runs/$WEEK/publish.json" "runs/$WEEK/publish.json"
+            echo "Using publish state from deploy_data/ (cache was empty)"
+          fi
+
+      - name: Download public Play Store reviews
+        run: python -m pulse fetch
+
+      - name: Run pipeline
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m pulse run --week "$WEEK" --dry-run
+          else
+            python -m pulse run --week "$WEEK"
+          fi
+
+      - name: Save run history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: runs
+          key: pulse-runs-${{ github.run_id }}
+
+      - name: Job summary
+        if: always()
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          run = Path("runs") / os.environ["WEEK"]
+          m = run / "manifest.json"
+          if not m.is_file():
+              print("No manifest was written.")
+              raise SystemExit
+          manifest = json.loads(m.read_text(encoding="utf-8"))
+          print(f"## Pulse {manifest['week']}: {manifest['status']}\n")
+          print("| Stage | Status | Note |\n| --- | --- | --- |")
+          for name, rec in manifest["stages"].items():
+              note = (rec.get("note") or rec.get("error") or "").replace("|", "/")
+              print(f"| {name} | {rec['status']} | {note} |")
+          print("\n**Summary:** " + ", ".join(f"{k}={v}" for k, v in manifest["summary"].items()))
+          if (run / "pulse.md").is_file():
+              print("\n---\n")
+              print((run / "pulse.md").read_text(encoding="utf-8"))
+          PY
+
+      - name: Upload run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulse-${{ steps.week.outputs.week }}
+          path: |
+            runs/${{ steps.week.outputs.week }}/manifest.json
+            runs/${{ steps.week.outputs.week }}/pulse.md
+            runs/${{ steps.week.outputs.week }}/validation.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Update dashboard snapshot
+        if: success() && env.DRY_RUN != 'true'
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          python -m pulse export-dashboard --week "$WEEK"
+          git add deploy_data
+          if git diff --cached --quiet; then
+            echo "Dashboard snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dashboard snapshot for $WEEK"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

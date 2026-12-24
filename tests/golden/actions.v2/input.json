@@ -1,0 +1,52 @@
+{
+  "week": "2026-W51",
+  "n": 3,
+  "max_words": 25,
+  "snippets_per_theme": 8,
+  "themes": [
+    {
+      "theme_id": "T1",
+      "label": "Payments, Withdrawals & Charges",
+      "description": "UPI and mandates, fund additions, withdrawals, settlements, brokerage and fees.",
+      "review_ids": ["p1", "p2", "p3"],
+      "representative_ids": ["p1", "p3"],
+      "size": 310,
+      "share": 0.31,
+      "avg_rating": 1.8,
+      "keywords": ["withdrawal", "pending", "bank", "credited"]
+    },
+    {
+      "theme_id": "T2",
+      "label": "Trading, Orders & App Stability",
+      "description": "Order execution, F&O and intraday trading, charts, lag, crashes and glitches.",
+      "review_ids": ["t1", "t2", "t3"],
+      "representative_ids": ["t1", "t2"],
+      "size": 280,
+      "share": 0.28,
+      "avg_rating": 2.1,
+      "keywords": ["crash", "market hours", "charts", "slow"]
+    },
+    {
+      "theme_id": "T3",
+      "label": "Account, KYC & Login",
+      "description": "Onboarding, KYC verification, OTP and login issues, account blocks and closure.",
+      "review_ids": ["k1", "k2", "k3"],
+      "representative_ids": ["k1", "k3"],
+      "size": 190,
+      "share": 0.19,
+      "avg_rating": 2.4,
+      "keywords": ["kyc", "pending", "otp", "verification"]
+    }
+  ],
+  "reviews": [
+    {"review_id": "p1", "rating": 1, "text_clean": "Withdrawal is stuck for 9 days, money not credited to my bank account yet.", "review_date": "2026-12-15", "week": "2026-W51", "lang": "en"},
+    {"review_id": "p2", "rating": 2, "text_clean": "Funds withdrawal takes too long, 6 days and still pending with no update.", "review_date": "2026-12-16", "week": "2026-W51", "lang": "en"},
+    {"review_id": "p3", "rating": 4, "text_clean": "Adding money through UPI is quick, but withdrawals should be faster than this.", "review_date": "2026-12-17", "week": "2026-W51", "lang": "en"},
+    {"review_id": "t1", "rating": 1, "text_clean": "App crashes during market hours, lost a trade because of it this morning.", "review_date": "2026-12-15", "week": "2026-W51", "lang": "en"},
+    {"review_id": "t2", "rating": 4, "text_clean": "Good for intraday overall but charts are very slow to load at 9:15 am.", "review_date": "2026-12-16", "week": "2026-W51", "lang": "en"},
+    {"review_id": "t3", "rating": 2, "text_clean": "After the latest update the app freezes on the login screen during trading.", "review_date": "2026-12-18", "week": "2026-W51", "lang": "en"},
+    {"review_id": "k1", "rating": 1, "text_clean": "KYC verification pending for 13 days, cannot start investing at all.", "review_date": "2026-12-14", "week": "2026-W51", "lang": "en"},
+    {"review_id": "k2", "rating": 3, "text_clean": "Aadhaar eKYC keeps failing at the OTP step, tried many times already.", "review_date": "2026-12-17", "week": "2026-W51", "lang": "en"},
+    {"review_id": "k3", "rating": 5, "text_clean": "Onboarding was smooth and KYC got approved in one day, great experience.", "review_date": "2026-12-19", "week": "2026-W51", "lang": "en"}
+  ]
+}

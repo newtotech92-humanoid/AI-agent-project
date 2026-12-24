@@ -1,0 +1,4 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"actions\": [\n    {\n      \"text\": \"Product: streamline withdrawal pipeline to reduce pending time to under 48 hours, targeting 30% faster settlements.\",\n      \"theme_ids\": [\"T1\"]\n    },\n    {\n      \"text\": \"Engineering: optimize chart rendering and fix crash bugs to cut app freeze incidents by 40% during market hours.\",\n      \"theme_ids\": [\"T2\"]\n    },\n    {\n      \"text\": \"Support: implement proactive KYC status alerts to lower verification pending cases by 25% and improve first-time approval rate.\",\n      \"theme_ids\": [\"T3\"]\n    }\n  ]\n}"
+}

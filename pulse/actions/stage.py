@@ -45,4 +45,5 @@ def actions(ctx: RunContext) -> StageResult:
         counts={"actions": len(ideas), **usage.as_counts()},
         note=f"{len(ideas)} ideas via {settings.llm.provider}/{settings.llm.model} "
              f"({version}{', cached' if usage.cache_hits and not usage.calls else ''})",
+        versions={"prompt.actions": version, "llm.model": settings.llm.model},
     )

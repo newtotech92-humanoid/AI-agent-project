@@ -160,3 +160,5 @@ class Manifest(_Model):
     config_hash: str
     versions: dict[str, str] = Field(default_factory=dict)
     stages: dict[str, StageRecord] = Field(default_factory=dict)
+    summary: dict[str, int | float | str] = Field(default_factory=dict)
+    """Run totals: durations, review/theme counts, LLM tokens and estimated cost."""

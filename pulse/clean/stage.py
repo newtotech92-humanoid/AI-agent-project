@@ -43,6 +43,13 @@ def clean(ctx: RunContext) -> StageResult:
         near_dedup_threshold=clean_cfg.near_dedup_threshold,
         english_only=clean_cfg.english_only,
     )
+    if not kept:
+        raise PipelineError(
+            f"all {len(raw)} reviews were filtered out (out_of_window={stats.out_of_window}, "
+            f"too_short={stats.too_short}, non_english={stats.non_english_dropped}, "
+            f"dups={stats.exact_dups + stats.near_dups}, missing_rating={missing_rating}); "
+            "check the source files or relax clean.min_words / clean.english_only"
+        )
 
     ctx.store.save("reviews.clean.jsonl", kept)
     # Drop raw reviews from memory once cleaned so nothing downstream can touch them.

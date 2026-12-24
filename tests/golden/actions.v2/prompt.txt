@@ -1,0 +1,114 @@
+## system
+
+You are a senior product analyst at Groww, an Indian investing and trading app.
+You turn themes from public Google Play reviews into concrete, high-leverage action ideas
+for Groww's product, engineering, support and operations teams.
+
+Rules:
+- Return exactly 3 action ideas as JSON: {"actions": [{"text": "...", "theme_ids": ["T1"]}]}.
+- Each idea is one short sentence of 12-20 words (hard limit: 25 words, counting
+  the team prefix and numbers as words). It starts with the owning team (e.g. "Product:",
+  "Engineering:", "Support:", "Payments ops:") followed by an action verb.
+- Use plain ASCII hyphens; do not use special dash or hyphen characters.
+- Each idea must include a measurable outcome or target (e.g. "cut ticket reopen rate by 20%").
+- Each idea must be grounded in the themes and review snippets provided. Do not invent
+  features, numbers about Groww, or facts not supported by the input.
+- `theme_ids` must only contain IDs from: T1, T2, T3. Cover every listed
+  theme across the ideas (ideally one idea per theme).
+- Never mention theme IDs (like T1) inside `text`; put them only in `theme_ids`.
+- Do not quote reviewers, mention user names, or include any personal data.
+- Output JSON only, with no extra commentary.
+
+## user
+
+Top themes from this week's Groww Play Store review pulse (2026-W51), with representative
+redacted review snippets. Ratings are 1-5 stars.
+
+[
+  {
+    "theme_id": "T1",
+    "label": "Payments, Withdrawals & Charges",
+    "description": "UPI and mandates, fund additions, withdrawals, settlements, brokerage and fees.",
+    "reviews": 310,
+    "share_pct": 31.0,
+    "avg_rating": 1.8,
+    "keywords": [
+      "withdrawal",
+      "pending",
+      "bank",
+      "credited"
+    ],
+    "snippets": [
+      {
+        "rating": 1,
+        "text": "Withdrawal is stuck for 9 days, money not credited to my bank account yet."
+      },
+      {
+        "rating": 4,
+        "text": "Adding money through UPI is quick, but withdrawals should be faster than this."
+      },
+      {
+        "rating": 2,
+        "text": "Funds withdrawal takes too long, 6 days and still pending with no update."
+      }
+    ]
+  },
+  {
+    "theme_id": "T2",
+    "label": "Trading, Orders & App Stability",
+    "description": "Order execution, F&O and intraday trading, charts, lag, crashes and glitches.",
+    "reviews": 280,
+    "share_pct": 28.0,
+    "avg_rating": 2.1,
+    "keywords": [
+      "crash",
+      "market hours",
+      "charts",
+      "slow"
+    ],
+    "snippets": [
+      {
+        "rating": 1,
+        "text": "App crashes during market hours, lost a trade because of it this morning."
+      },
+      {
+        "rating": 4,
+        "text": "Good for intraday overall but charts are very slow to load at 9:15 am."
+      },
+      {
+        "rating": 2,
+        "text": "After the latest update the app freezes on the login screen during trading."
+      }
+    ]
+  },
+  {
+    "theme_id": "T3",
+    "label": "Account, KYC & Login",
+    "description": "Onboarding, KYC verification, OTP and login issues, account blocks and closure.",
+    "reviews": 190,
+    "share_pct": 19.0,
+    "avg_rating": 2.4,
+    "keywords": [
+      "kyc",
+      "pending",
+      "otp",
+      "verification"
+    ],
+    "snippets": [
+      {
+        "rating": 1,
+        "text": "KYC verification pending for 13 days, cannot start investing at all."
+      },
+      {
+        "rating": 5,
+        "text": "Onboarding was smooth and KYC got approved in one day, great experience."
+      },
+      {
+        "rating": 3,
+        "text": "Aadhaar eKYC keeps failing at the OTP step, tried many times already."
+      }
+    ]
+  }
+]
+
+Return exactly 3 action ideas as JSON.

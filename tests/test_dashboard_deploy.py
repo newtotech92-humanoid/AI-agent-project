@@ -198,6 +198,7 @@ def test_export_copies_page_files_and_strips_errors(cfg, tmp_path):  # noqa: F81
     assert names == ["publish.json", "pulse.json", "pulse.md", "ranking.json", "validation.json"]
     exported = PublishRecord.model_validate_json((out / WEEK / "publish.json").read_text("utf-8"))
     assert exported.errors == [] and exported.notes == []
+    assert exported.email_to is None
 
 
 def test_export_refuses_failed_validation(cfg, tmp_path):  # noqa: F811

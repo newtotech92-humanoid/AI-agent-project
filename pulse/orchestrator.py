@@ -37,6 +37,8 @@ class StageResult:
     status: Literal["ok", "skipped"] = "ok"
     counts: dict[str, int] = field(default_factory=dict)
     note: str | None = None
+    versions: dict[str, str] = field(default_factory=dict)
+    """Merged into manifest.versions (e.g. prompt version, model)."""
 
 
 StageFn = Callable[[RunContext], StageResult | None]
@@ -72,6 +74,43 @@ def _now() -> datetime:
 def config_hash(cfg: AppConfig) -> str:
     payload = json.dumps(cfg.model_dump(mode="json", exclude={"root"}), sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def run_summary(cfg: AppConfig, manifest: Manifest) -> dict[str, int | float | str]:
+    stages = manifest.stages
+    llm: dict[str, int] = {}
+    for rec in stages.values():
+        for key, n in rec.counts.items():
+            if key.startswith("llm."):
+                llm[key[4:]] = llm.get(key[4:], 0) + n
+
+    def count(stage: str, key: str) -> int | None:
+        rec = stages.get(stage)
+        return rec.counts.get(key) if rec else None
+
+    summary: dict[str, int | float | str] = {
+        "duration_ms": sum(r.duration_ms or 0 for r in stages.values()),
+    }
+    for name, stage, key in (("reviews_raw", "ingest", "raw_reviews"),
+                             ("reviews_clean", "clean", "kept"),
+                             ("themes", "themes", "themes"),
+                             ("words", "compose", "words")):
+        value = count(stage, key)
+        if value is not None:
+            summary[name] = value
+    if llm:
+        llm_cfg = cfg.settings.llm
+        prompt, completion = llm.get("prompt_tokens", 0), llm.get("completion_tokens", 0)
+        summary.update({
+            "llm_model": llm_cfg.model,
+            "llm_calls": llm.get("calls", 0),
+            "llm_cache_hits": llm.get("cache_hits", 0),
+            "llm_prompt_tokens": prompt,
+            "llm_completion_tokens": completion,
+            "llm_cost_usd": round((prompt * llm_cfg.price_input_per_mtok
+                                   + completion * llm_cfg.price_output_per_mtok) / 1e6, 6),
+        })
+    return summary
 
 
 class Orchestrator:
@@ -126,7 +165,8 @@ class Orchestrator:
 
         manifest.status = "ok"
         self._save(store, manifest)
-        log.info("run finished", extra={"week": week, "status": manifest.status})
+        log.info("run finished",
+                 extra={"week": week, "status": manifest.status, **manifest.summary})
         return manifest
 
     def _check_resumable(self, store: RunStore, start_idx: int, manifest: Manifest) -> None:
@@ -167,6 +207,7 @@ class Orchestrator:
             raise StageFailed(stage.name, e) from e
 
         record.status, record.counts, record.note = result.status, result.counts, result.note
+        manifest.versions.update(result.versions)
         self._finish(record, t0)
         self._save(store, manifest)
         log.info(
@@ -180,9 +221,9 @@ class Orchestrator:
         record.finished_at = _now()
         record.duration_ms = int((time.perf_counter() - t0) * 1000)
 
-    @staticmethod
-    def _save(store: RunStore, manifest: Manifest) -> None:
+    def _save(self, store: RunStore, manifest: Manifest) -> None:
         manifest.updated_at = _now()
+        manifest.summary = run_summary(self.cfg, manifest)
         store.save_manifest(manifest)
 
 

@@ -56,8 +56,8 @@ Notes:
 - `.vercelignore` leaves out `pyproject.toml` on purpose, so Vercel installs `requirements.txt`
   and not the pipeline's ML stack.
 - The exported `publish.json` is the **starting state** for a week until Redis has its own
-  record. That is how 2026-W51 shows as already published on Vercel. Error messages are
-  removed on export. The recipient appears only masked (e.g. `x***@example.com`).
+  record. That is how 2026-W51 shows as already published on Vercel. Error messages and the
+  recipient address are removed on export.
 - Redis is reached through Upstash's REST API with the standard library, so there's no extra
   package.
 
@@ -77,6 +77,12 @@ Notes:
 
 Vercel → Project → Settings → Environment Variables. Set them for **Production** (and
 **Preview** if you use preview deployments).
+
+**Current setup: read-only.** The live deployment sets only `PULSE_RUNS_DIR=deploy_data/runs`.
+Without `MCP_API_KEY` the dashboard runs read-only (`DASHBOARD_READ_ONLY` defaults on): publish
+endpoints return 403, unpublished buttons are disabled, and no secrets live on Vercel. Publishing
+happens in the weekly GitHub Actions job (§9) or locally. The table below is only needed if you
+ever want the buttons to work on Vercel; in that case also turn on access control (§7).
 
 | Name | Value | Notes |
 | --- | --- | --- |
@@ -120,9 +126,9 @@ vercel.cmd deploy
 vercel.cmd deploy --prod
 ```
 
-This folder isn't a git repo yet, so deploy with the CLI. If you later push it to GitHub and
-connect the repo in Vercel, commit `deploy_data/` (it is not git-ignored). Pushes to the main
-branch then deploy automatically.
+The repo is on GitHub (`newtotech92-humanoid/AI-agent-project`) and connected to Vercel, so
+every push to `main` deploys automatically, including the weekly snapshot commits.
+`deploy_data/` is committed on purpose (it is not git-ignored).
 
 ---
 
@@ -166,10 +172,17 @@ headers, `X-Frame-Options: DENY`, and generic error messages (details only in Ve
 
 ## 9. Weekly routine
 
-1. Run the pipeline locally: `python -m pulse run` (it produces `runs/<week>/`).
+Automated by GitHub Actions (`.github/workflows/weekly-pulse.yml`, every Monday 09:00 IST):
+it fetches reviews, runs and publishes last week's pulse, then runs
+`python -m pulse export-dashboard` and commits `deploy_data/`. Vercel's Git integration
+redeploys on that commit, and the new week appears in the dropdown. Setup is in the
+[README](../README.md#4-weekly-schedule-github-actions).
+
+To do it by hand instead:
+
+1. `python -m pulse fetch`, then `python -m pulse run --week <week>` (publishes the Doc and draft).
 2. `python -m pulse export-dashboard --week <week>` (refuses if validation failed).
-3. `vercel.cmd deploy --prod` (or push, with Git integration). The new week appears in the dropdown.
-4. Open the dashboard, click **Save to Google Doc**, then **Create Gmail draft**.
+3. Commit and push `deploy_data/` (or `vercel.cmd deploy --prod`).
 
 ---
 

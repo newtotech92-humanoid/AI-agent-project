@@ -37,6 +37,11 @@ def current_week(today: date | None = None, tz: str = DEFAULT_TZ) -> str:
     return week_of(today or today_in(tz))
 
 
+def previous_week(today: date | None = None, tz: str = DEFAULT_TZ) -> str:
+    """The last complete ISO week (what the Monday scheduled run reports on)."""
+    return week_of((today or today_in(tz)) - timedelta(days=7))
+
+
 def week_range(week: str) -> tuple[date, date]:
     """Return (Monday, Sunday) for an ISO week."""
     year, wk = parse_week(week)

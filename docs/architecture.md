@@ -422,7 +422,7 @@ Secrets: the LLM API key and recipient address come from `.env`. Google credenti
 
 - **Manual:** `python -m pulse run` (defaults to the current ISO week), or `--dry-run` to preview.
 - **Agent-driven:** the same pipeline can run as tools inside an AI agent (for example Cursor or Claude with the same MCP servers). The agent calls `run_pipeline` and then the Docs and Gmail MCP tools directly.
-- **Scheduled:** a weekly job (Windows Task Scheduler, cron, or CI) every Monday at 09:00 IST. The job runs `python -m pulse fetch` and then `python -m pulse run`.
+- **Scheduled:** a GitHub Actions workflow (`.github/workflows/weekly-pulse.yml`) every Monday at 09:00 IST. It runs `python -m pulse fetch`, then `python -m pulse run` for the last complete week, then commits the dashboard snapshot to `deploy_data/` so Vercel redeploys. Secrets come from repository secrets, and `runs/` persists in the private Actions cache.
 
 **Run lifecycle:**
 
@@ -449,7 +449,7 @@ stateDiagram-v2
 
 | Failure | Behavior |
 | --- | --- |
-| Source missing or empty | Warn. Continue if at least one source has ≥ 50 reviews, otherwise fail with a clear message. |
+| Source missing or empty | Warn. Continue if at least one source has ≥ 50 reviews (`window.min_reviews`), otherwise fail with a clear message. If cleaning drops every review, fail with per-filter counts. |
 | Too few reviews to cluster (< 30) | Skip k-means refinement. Assign by seed similarity only, still capped at 5. |
 | LLM returns invalid JSON or breaks the schema | Retry up to 2 times with validation feedback, then fail the stage (saved artifacts allow a resume). |
 | Quote validation fails | Try the next candidate. If no valid quote exists for a theme, use the next-ranked theme. |

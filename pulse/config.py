@@ -35,6 +35,8 @@ class AppSettings(_Strict):
 
 class WindowSettings(_Strict):
     weeks: int = Field(10, ge=8, le=12)
+    min_reviews: int = Field(50, ge=1)
+    """At least one source must supply this many in-window reviews, or ingest fails."""
 
 
 class CleanSettings(_Strict):
@@ -142,6 +144,9 @@ class LLMSettings(_Strict):
     response_format: Literal["json_schema", "json_object"] = "json_schema"
     timeout_seconds: float = Field(60, gt=0)
     cache: bool = True
+    price_input_per_mtok: float = Field(0.0, ge=0)
+    """USD per 1M prompt tokens, used only for the cost estimate in manifest.json."""
+    price_output_per_mtok: float = Field(0.0, ge=0)
 
 
 class PathSettings(_Strict):

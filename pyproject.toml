@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "groww-review-pulse"
 version = "0.1.0"
 description = "Turns public Google Play reviews of Groww into a weekly one-page pulse, published via Google Docs and Gmail MCP servers."
-readme = "docs/problemStatement.md"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.6",

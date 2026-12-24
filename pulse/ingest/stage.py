@@ -35,9 +35,11 @@ def ingest(ctx: RunContext) -> StageResult:
 
     raw = []
     counts: dict[str, int] = {}
+    accepted: dict[str, int] = {}
     for src in sources:
         items = list(src.fetch(since, until))
         raw.extend(items)
+        accepted[src.name] = len(items)
         s = src.stats
         counts[f"{src.name}.files"] = s.files
         counts[f"{src.name}.rows"] = s.rows
@@ -52,10 +54,25 @@ def ingest(ctx: RunContext) -> StageResult:
             "run `python -m pulse fetch` to download public Play Store reviews"
         )
 
+    empty = [name for name, n in accepted.items() if n == 0]
+    for name in empty:
+        log.warning("source empty", extra={"source": name, "window": f"{since}..{until}"})
+
+    min_reviews = ctx.cfg.settings.window.min_reviews
+    best = max(accepted, key=accepted.__getitem__)
+    if accepted[best] < min_reviews:
+        raise NoReviewsError(
+            f"too few reviews between {since} and {until}: the largest source ({best}) has "
+            f"{accepted[best]}, need at least {min_reviews} (window.min_reviews); "
+            "run `python -m pulse fetch` to download more public Play Store reviews"
+        )
+
     ctx.state["raw_reviews"] = raw
     dates = [r.review_date.date() for r in raw]
     counts["raw_reviews"] = len(raw)
     note = f"{len(raw)} reviews, {min(dates)}..{max(dates)} (window {since}..{until})"
+    if empty:
+        note += f"; empty sources: {', '.join(empty)}"
     log.info("ingest done", extra={"reviews": len(raw), "window": f"{since}..{until}",
                                    "first": min(dates), "last": max(dates)})
     return StageResult(counts=counts, note=note)

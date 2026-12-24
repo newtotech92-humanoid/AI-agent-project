@@ -8,7 +8,7 @@ from typer.testing import CliRunner
 
 import pulse.__main__ as cli
 from pulse.__main__ import app
-from pulse.weeks import current_week, parse_week, review_window, week_range
+from pulse.weeks import current_week, parse_week, previous_week, review_window, week_range
 
 runner = CliRunner()
 
@@ -84,3 +84,11 @@ def test_week_helpers():
     assert current_week(date(2026, 12, 20)) == "2026-W51"
     assert current_week(date(2027, 1, 1)) == "2026-W53"
     assert review_window("2026-W51", 10) == (date(2026, 10, 12), date(2026, 12, 20))
+    assert previous_week(date(2026, 12, 21)) == "2026-W51"  # Monday run reports last week
+    assert previous_week(date(2027, 1, 4)) == "2026-W53"
+
+
+def test_week_command_prints_iso_week(isolated):
+    result = runner.invoke(app, ["week", "--previous"])
+    assert result.exit_code == 0
+    parse_week(result.output.strip())
