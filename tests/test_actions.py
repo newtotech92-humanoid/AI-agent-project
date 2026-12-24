@@ -154,7 +154,7 @@ def test_pipeline_rank_and_actions_end_to_end(tmp_cfg, fake_llm):
     assert manifest.stages["actions"].counts["llm.calls"] == 1
 
     snippets = fake_llm.requests[0]["messages"][1]["content"]
-    assert "@gmail.com" not in snippets
+    assert "@example.com" not in snippets
 
     resumed = build_pipeline(tmp_cfg, IMPLEMENTED).run(WEEK, dry_run=True, from_stage="actions")
     assert resumed.stages["rank"].status == "reused"

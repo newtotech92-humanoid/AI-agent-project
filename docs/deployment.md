@@ -57,7 +57,7 @@ Notes:
   and not the pipeline's ML stack.
 - The exported `publish.json` is the **starting state** for a week until Redis has its own
   record. That is how 2026-W51 shows as already published on Vercel. Error messages are
-  removed on export. The recipient appears only masked (e.g. `k***@gmail.com`).
+  removed on export. The recipient appears only masked (e.g. `x***@example.com`).
 - Redis is reached through Upstash's REST API with the standard library, so there's no extra
   package.
 

@@ -11,7 +11,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "synthetic_reviews.csv"
 @pytest.mark.parametrize(
     ("text", "marker", "secret"),
     [
-        ("Contact me at rahul.sharma25@gmail.com for help.", "[email]", "rahul.sharma25@gmail.com"),
+        ("Contact me at person25@example.com for help.", "[email]", "person25@example.com"),
         ("My number is +91 9800000025 please call.", "[phone]", "9800000025"),
         ("Call me on 9876543210 asap.", "[phone]", "9876543210"),
         ("My PAN ABCDE0025F is not verifying.", "[pan]", "ABCDE0025F"),
@@ -55,7 +55,7 @@ def test_all_planted_pii_in_synthetic_fixture_redacted():
         cleaned, n = scrub_text(row["text"], use_ner=False)
         total_redactions += n
         assert detect_pii(cleaned) == [], f"PII remained in: {cleaned}"
-        assert "@gmail.com" not in cleaned
+        assert "@example.com" not in cleaned
         assert "@okaxis" not in cleaned
         assert "Anil Kumar" not in cleaned
         assert "ABCDE" not in cleaned

@@ -136,5 +136,5 @@ def test_pipeline_ingest_and_clean_end_to_end(tmp_cfg):
     assert len(clean_reviews) == manifest.stages["clean"].counts["kept"]
     assert all(word_count(r.text_clean) >= 8 for r in clean_reviews)
     raw_text = store.path("reviews.clean.jsonl").read_text(encoding="utf-8")
-    assert "@gmail.com" not in raw_text
+    assert "@example.com" not in raw_text
     assert "Anil Kumar" not in raw_text

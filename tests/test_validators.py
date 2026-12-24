@@ -80,7 +80,7 @@ def test_edited_quote_in_markdown_is_rejected():
 
 def test_planted_pii_is_rejected():
     pulse = _pulse()
-    md = pulse.markdown + "\nContact rahul.sharma25@gmail.com or 9876543210.\n"
+    md = pulse.markdown + "\nContact person25@example.com or 9876543210.\n"
     pulse = pulse.model_copy(update={"markdown": md})
     failed = _failed(_run(pulse))
     assert "email" in failed["PiiValidator"][0] and "phone" in failed["PiiValidator"][0]

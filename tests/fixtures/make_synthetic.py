@@ -58,7 +58,7 @@ TEMPLATES = {
 }
 
 PII_SNIPPETS = [
-    " Contact me at rahul.sharma{n}@gmail.com",
+    " Contact me at user{n}@example.com",
     " My number is +91 98{n:08d}",
     " PAN ABCDE{n:04d}F",
     " UPI id priya{n}@okaxis",
