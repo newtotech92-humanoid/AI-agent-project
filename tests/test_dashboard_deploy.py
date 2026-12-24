@@ -305,6 +305,32 @@ def test_wsgi_read_only_when_no_mcp_key(cfg, fake_mcp, redis):  # noqa: F811
     assert "Read-only deployment. Publish locally." in html
 
 
+def test_wsgi_handles_vercel_rewrite_path(cfg):  # noqa: F811
+    make_week(cfg)
+    app = create_app(cfg, {"VERCEL_URL": HOST})
+    captured: dict = {}
+
+    def start(status, headers):
+        captured["status"] = int(status.split()[0])
+        captured["headers"] = dict(headers)
+
+    app(
+        {"REQUEST_METHOD": "GET", "PATH_INFO": "/api/index", "QUERY_STRING": "__path=/",
+         "HTTP_HOST": HOST},
+        start,
+    )
+    assert captured["status"] == 303
+    assert captured["headers"]["Location"] == f"/weeks/{WEEK}"
+
+    body = b"".join(app(
+        {"REQUEST_METHOD": "GET", "PATH_INFO": "/api/index",
+         "QUERY_STRING": f"__path=/weeks/{WEEK}", "HTTP_HOST": HOST},
+        start,
+    )).decode("utf-8")
+    assert captured["status"] == 200
+    assert WEEK in body
+
+
 def test_wsgi_hides_internal_errors(cfg, monkeypatch):  # noqa: F811
     make_week(cfg)
     app = create_app(cfg, {"VERCEL_URL": HOST})

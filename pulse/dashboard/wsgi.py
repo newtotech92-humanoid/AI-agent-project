@@ -17,6 +17,7 @@ import os
 from collections.abc import Callable, Iterable, Mapping
 from http import HTTPStatus
 from typing import Any
+from urllib.parse import parse_qs
 
 from pulse.config import AppConfig, load_config
 from pulse.dashboard.app import DashboardApp
@@ -51,6 +52,16 @@ def is_read_only(env: Mapping[str, str]) -> bool:
     return not bool(env.get("MCP_API_KEY", "").strip())
 
 
+def _request_path(environ: Mapping[str, Any]) -> str:
+    path = environ.get("PATH_INFO") or "/"
+    if path in ("/api/index", "/api/index.py"):
+        qs = parse_qs(environ.get("QUERY_STRING") or "")
+        if "__path" in qs and qs["__path"]:
+            return qs["__path"][0] or "/"
+        return "/"
+    return path
+
+
 def create_app(cfg: AppConfig | None = None, env: Mapping[str, str] | None = None) -> Callable:
     env = os.environ if env is None else env
     dashboard = DashboardApp(
@@ -63,7 +74,7 @@ def create_app(cfg: AppConfig | None = None, env: Mapping[str, str] | None = Non
     def app(environ: dict[str, Any], start_response: Callable) -> Iterable[bytes]:
         headers = {k[5:].replace("_", "-"): v for k, v in environ.items() if k.startswith("HTTP_")}
         resp = dashboard.handle(environ.get("REQUEST_METHOD", "GET"),
-                                environ.get("PATH_INFO") or "/", headers)
+                                _request_path(environ), headers)
         start_response(f"{resp.status} {HTTPStatus(resp.status).phrase}", resp.all_headers())
         return [resp.body]
 
