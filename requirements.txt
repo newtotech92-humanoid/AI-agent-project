@@ -1,0 +1,8 @@
+# Dashboard-only dependencies for the Vercel function (see docs/deployment.md).
+# The full pipeline uses pyproject.toml instead.
+pydantic>=2.6
+pyyaml>=6.0
+python-dotenv>=1.0
+jinja2>=3.1
+mcp>=1.0
+tzdata>=2024.1

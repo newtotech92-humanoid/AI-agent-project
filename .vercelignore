@@ -1,0 +1,20 @@
+# Only the dashboard is deployed: api/, pulse/, config/, deploy_data/, requirements.txt, vercel.json.
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+data/
+runs/
+tests/
+docs/
+prompts/
+templates/
+stitch_groww_review_pulse_dashboard/
+# Keep Vercel on requirements.txt (dashboard only) instead of the full pipeline dependencies.
+pyproject.toml

@@ -1,0 +1,1130 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groww Weekly Review Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006648',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2FFED',
+        'on-success-container': '#003826',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#006648',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00825C',
+        'light-on-primary-container': '#E2FFED',
+        'light-secondary': '#426654',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3ECD5',
+        'light-on-secondary-container': '#123728',
+        'light-tertiary': '#933E3A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B25650',
+        'light-on-tertiary-container': '#FFF6F5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#171D1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F7F9',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E6E9ED',
+        'light-surface-container-highest': '#DFE4DE',
+        'light-on-surface': '#171D1A',
+        'light-surface-variant': '#E6E9ED',
+        'light-on-surface-variant': '#424844',
+        'light-outline': '#6E7A72',
+        'light-outline-variant': '#D5DBE0',
+        'light-inverse-surface': '#171D1A',
+        'light-inverse-on-surface': '#F6F7F9',
+        'light-inverse-primary': '#74DAAD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Header bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">monitoring</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Groww Weekly Review Pulse</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Google Play Store review summary &amp; weekly publishing</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Page state previewer for quick inspection -->
+          <div class="inline-flex items-center gap-gutter-xs p-1 rounded-md bg-light-surface-container border border-light-outline-variant" role="group" aria-label="View state">
+            <button type="button" data-page-view="pulse" class="page-view-btn px-2.5 py-1 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Pulse</span>
+            </button>
+            <button type="button" data-page-view="skeleton" class="page-view-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Loading</span>
+            </button>
+            <button type="button" data-page-view="empty" class="page-view-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Empty</span>
+            </button>
+          </div>
+
+          <!-- Status pill next to the week -->
+          <span id="validation-pill-valid" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Validated</span>
+          </span>
+
+          <span id="validation-pill-failed" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" hidden class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Validation failed</span>
+          </span>
+
+          <!-- Week selector dropdown -->
+          <div class="relative">
+            <label for="week-selector" class="sr-only">Select week</label>
+            <select id="week-selector" aria-label="Select week" class="appearance-none bg-light-surface-container-low border border-light-outline-variant rounded-md pl-gutter-md pr-9 py-2 font-mono text-mono-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary cursor-pointer">
+              <option value="2026-W51" selected>2026-W51 · Dec 14–20</option>
+              <option value="2026-W50">2026-W50 · Dec 7–13 (Failed)</option>
+              <option value="2026-W49">2026-W49 · Nov 30–Dec 6</option>
+              <option value="2026-W48">2026-W48 · Nov 23–29</option>
+              <option value="2026-W52">2026-W52 · Dec 21–27 (No pulse)</option>
+            </select>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl">
+
+      <!-- ACTIVE PULSE VIEW -->
+      <div id="view-pulse" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-gutter-xl items-start">
+
+        <!-- Left / Primary Analytical Column -->
+        <div class="flex flex-col gap-section min-w-0">
+
+          <!-- 2. Summary stat cards (one row of 4 cards) -->
+          <section aria-labelledby="section-summary-heading">
+            <h2 id="section-summary-heading" class="sr-only">Weekly Summary Metrics</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+              <!-- Card 1 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Reviews analyzed</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">reviews</span>
+                </header>
+                <div>
+                  <p id="stat-reviews" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">1,298</p>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Average rating</span>
+                  <span class="material-symbols-outlined text-[18px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </header>
+                <div>
+                  <p id="stat-rating" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">3.0★</p>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Review window</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">date_range</span>
+                </header>
+                <div>
+                  <p id="stat-window" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Oct 12 – Dec 20</p>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pulse length</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">short_text</span>
+                </header>
+                <div>
+                  <p id="stat-length" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">229 / 250 words</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 3. Top Themes (main section, 3 large cards side by side) -->
+          <section aria-labelledby="section-top-themes-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <h2 id="section-top-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Top Themes</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Highest share of Play Store reviews this week</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Theme 1 -->
+              <article id="theme-1" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary bg-success-container px-2.5 py-0.5 rounded-full">#1</span>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Mostly positive</span>
+                    </span>
+                  </div>
+
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Investing Experience &amp; UI (MF/SIP/IPO)</h3>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">42% of reviews</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">4.0★</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="42% of reviews">
+                      <div class="h-full rounded-full bg-light-primary" style="width: 42%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Users mention easy to understand, stock market, mutual funds and friendly.
+                </p>
+              </article>
+
+              <!-- Theme 2 -->
+              <article id="theme-2" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant bg-light-surface-container-high px-2.5 py-0.5 rounded-full">#2</span>
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Mixed</span>
+                    </span>
+                  </div>
+
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Trading, Orders &amp; App Stability</h3>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">24% of reviews</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">2.6★</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100" aria-label="24% of reviews">
+                      <div class="h-full rounded-full bg-warning" style="width: 24%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Users mention trading, charts, options and trades.
+                </p>
+              </article>
+
+              <!-- Theme 3 -->
+              <article id="theme-3" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant bg-light-surface-container-high px-2.5 py-0.5 rounded-full">#3</span>
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Mostly negative</span>
+                    </span>
+                  </div>
+
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Customer Support &amp; Resolution</h3>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12% of reviews</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">2.0★</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100" aria-label="12% of reviews">
+                      <div class="h-full rounded-full bg-light-error" style="width: 12%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Users mention customer support, customer service, response and issue.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 4. All Themes table (compact, below the cards) -->
+          <section aria-labelledby="section-all-themes-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <h2 id="section-all-themes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">All Themes</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Top 3 highlighted</span>
+            </div>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="compact" class="w-full overflow-x-auto bg-light-surface-container-low border border-light-outline-variant rounded-lg">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant bg-light-surface-container">
+                    <th scope="col" class="py-3 px-gutter-md">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Theme</span>
+                    </th>
+                    <th scope="col" class="py-3 px-gutter-md text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Share of reviews</span>
+                    </th>
+                    <th scope="col" class="py-3 px-gutter-md text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Avg rating</span>
+                    </th>
+                    <th scope="col" class="py-3 px-gutter-md text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Change vs last week</span>
+                    </th>
+                    <th scope="col" class="py-3 px-gutter-md text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Number of reviews</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <!-- Highlighted Row 1 -->
+                  <tr class="bg-light-surface">
+                    <td class="py-3 px-gutter-md">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="w-2 h-2 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Investing Experience &amp; UI (MF/SIP/IPO)</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">42%</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">4.0★</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span class="inline-flex items-center justify-end gap-1 text-success">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold">+3.2%</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">545</span>
+                    </td>
+                  </tr>
+
+                  <!-- Highlighted Row 2 -->
+                  <tr class="bg-light-surface">
+                    <td class="py-3 px-gutter-md">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="w-2 h-2 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Trading, Orders &amp; App Stability</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">24%</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2.6★</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span class="inline-flex items-center justify-end gap-1 text-light-error">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold">-1.8%</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">312</span>
+                    </td>
+                  </tr>
+
+                  <!-- Highlighted Row 3 -->
+                  <tr class="bg-light-surface">
+                    <td class="py-3 px-gutter-md">
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="w-2 h-2 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Customer Support &amp; Resolution</span>
+                      </div>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">12%</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2.0★</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span class="inline-flex items-center justify-end gap-1 text-success">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold">+0.9%</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">156</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr class="bg-light-surface-container-low">
+                    <td class="py-3 px-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">KYC &amp; Account Onboarding</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">11%</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2.9★</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">—</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">143</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="bg-light-surface-container-low">
+                    <td class="py-3 px-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Payments, UPI &amp; Withdrawals</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">11%</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3.1★</span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span class="inline-flex items-center justify-end gap-1 text-light-error">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-semibold">-0.6%</span>
+                      </span>
+                    </td>
+                    <td class="py-3 px-gutter-md text-right tabular-nums">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">142</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 5. What Users Said (3 quote cards) -->
+          <section aria-labelledby="section-quotes-heading" class="flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <h2 id="section-quotes-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">What Users Said</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verbatim Play Store excerpts</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- Quote 1 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">format_quote</span>
+                  <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                    “One of the Best Investment Platforms! Groww is an excellent platform for investing in the stock market and mutual funds…”
+                  </blockquote>
+                </div>
+
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">★5</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Play Store</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Investing Experience &amp; UI (MF/SIP/IPO)</span>
+                </footer>
+              </article>
+
+              <!-- Quote 2 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">format_quote</span>
+                  <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                    “SIB and stock for good but option trading worst app. don&#39;t use for option trading…”
+                  </blockquote>
+                </div>
+
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">★2</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Play Store</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Trading, Orders &amp; App Stability</span>
+                </footer>
+              </article>
+
+              <!-- Quote 3 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">format_quote</span>
+                  <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                    “Worst customer support experience. It has been several days, and my account activation issue is still unresolved…”
+                  </blockquote>
+                </div>
+
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">★1</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Play Store</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer Support &amp; Resolution</span>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <!-- 6. Action Ideas (numbered list of 3) -->
+          <section aria-labelledby="section-actions-heading" class="flex flex-col gap-gutter-md">
+            <h2 id="section-actions-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Action Ideas</h2>
+
+            <ol class="flex flex-col gap-gutter-md">
+              <!-- Action 1 -->
+              <li class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant bg-light-surface-container-high w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">1</span>
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Product</span>
+                      </span>
+                      <a href="#theme-1" data-theme-link="theme-1" class="inline-flex items-center gap-1 text-light-primary hover:underline">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Investing Experience &amp; UI (MF/SIP/IPO)</span>
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+                      </a>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      Redesign onboarding flow to highlight key UI features, aiming to increase first-week active users by 15%.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Action 2 -->
+              <li class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant bg-light-surface-container-high w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">2</span>
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Engineering</span>
+                      </span>
+                      <a href="#theme-2" data-theme-link="theme-2" class="inline-flex items-center gap-1 text-light-primary hover:underline">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Trading, Orders &amp; App Stability</span>
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+                      </a>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      Fix order execution bugs and add stop-loss/target validation, reducing trade-failure tickets by 30% within two months.
+                    </p>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Action 3 -->
+              <li class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant bg-light-surface-container-high w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0">3</span>
+                  <div class="flex flex-col gap-gutter-sm">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Support</span>
+                      </span>
+                      <a href="#theme-3" data-theme-link="theme-3" class="inline-flex items-center gap-1 text-light-primary hover:underline">
+                        <span data-design-text-token="label-md" class="font-label text-label-md">Customer Support &amp; Resolution</span>
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+                      </a>
+                    </div>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      Implement SLA-driven ticket triage with a 24-hour first-response target, cutting unresolved queries beyond 48h by 40%.
+                    </p>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- 7. Publish panel (pinned right on desktop, bottom on tablet/smaller) -->
+        <aside aria-labelledby="publish-panel-heading" class="lg:sticky lg:top-24">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 id="publish-panel-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Publish Pulse</h2>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant" id="publish-week-label">2026-W51</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Archive this week’s summary to Google Docs, then generate a Gmail draft for review.
+              </p>
+            </header>
+
+            <!-- Validation failed banner -->
+            <div id="publish-validation-warning" hidden class="rounded-md bg-light-error-container text-light-on-error-container p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium">Fix validation issues before publishing.</span>
+            </div>
+
+            <!-- Action 1: Save to Google Doc -->
+            <div class="flex flex-col gap-gutter-sm">
+              <button id="btn-save-doc" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed">
+                <span id="btn-save-doc-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                <span id="btn-save-doc-label" data-design-text-token="label-lg" class="font-label text-label-lg">Save to Google Doc</span>
+              </button>
+
+              <!-- Status lines for Google Doc -->
+              <div id="doc-status-ready" class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Ready to append 2026-W51 pulse.</span>
+              </div>
+              <div id="doc-status-done" hidden class="flex items-center justify-between gap-gutter-sm text-success">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Saved to Google Doc on Dec 23, 8:07 PM</span>
+                <a href="#open-doc" onclick="return false;" class="inline-flex items-center gap-1 text-light-primary hover:underline shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Open doc</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <div id="doc-status-error" hidden class="flex items-center justify-between gap-gutter-sm text-light-error">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Couldn&#39;t reach the publishing server.</span>
+                <button type="button" id="btn-retry-doc" class="text-light-error hover:underline shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Try again</span>
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-light-outline-variant">
+
+            <!-- Action 2: Create Gmail Draft -->
+            <div class="flex flex-col gap-gutter-sm">
+              <button id="btn-create-draft" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:cursor-not-allowed">
+                <span id="btn-create-draft-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                <span id="btn-create-draft-label" data-design-text-token="label-lg" class="font-label text-label-lg">Create Gmail Draft</span>
+              </button>
+
+              <!-- Status lines for Gmail Draft -->
+              <div id="draft-status-locked" class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Save to Google Doc first</span>
+              </div>
+              <div id="draft-status-ready" hidden class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Ready to create draft (will not send).</span>
+              </div>
+              <div id="draft-status-done" hidden class="flex items-center gap-gutter-xs text-success">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Draft created on Dec 23, 8:07 PM — not sent</span>
+              </div>
+              <div id="draft-status-error" hidden class="flex items-center justify-between gap-gutter-sm text-light-error">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Couldn&#39;t reach the publishing server.</span>
+                <button type="button" id="btn-retry-draft" class="text-light-error hover:underline shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Try again</span>
+                </button>
+              </div>
+
+              <!-- Privacy-safe recipient indicator -->
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Recipient configured</span>
+              </div>
+            </div>
+
+            <!-- Interactive state previewer for design review -->
+            <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Preview button states</span>
+              <div class="grid grid-cols-4 gap-1 p-1 rounded-md bg-light-surface-container border border-light-outline-variant" role="group" aria-label="Preview publish states">
+                <button type="button" data-pub-preview="ready" class="pub-preview-btn py-1 px-1.5 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                </button>
+                <button type="button" data-pub-preview="working" class="pub-preview-btn py-1 px-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Working</span>
+                </button>
+                <button type="button" data-pub-preview="done" class="pub-preview-btn py-1 px-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Done</span>
+                </button>
+                <button type="button" data-pub-preview="error" class="pub-preview-btn py-1 px-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Error</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </aside>
+      </div>
+
+      <!-- LOADING SKELETON STATE -->
+      <div id="view-skeleton" hidden class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-gutter-xl items-start" aria-busy="true" aria-label="Loading weekly pulse">
+        <div class="flex flex-col gap-section">
+          <!-- Stat skeletons -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+              <div class="h-4 w-24 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-9 w-20 rounded-sm bg-light-surface-container-high"></div>
+            </div>
+            <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+              <div class="h-4 w-24 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-9 w-16 rounded-sm bg-light-surface-container-high"></div>
+            </div>
+            <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+              <div class="h-4 w-24 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-7 w-32 rounded-sm bg-light-surface-container-high"></div>
+            </div>
+            <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+              <div class="h-4 w-24 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-7 w-28 rounded-sm bg-light-surface-container-high"></div>
+            </div>
+          </div>
+
+          <!-- Top themes skeletons -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse h-56">
+              <div class="flex justify-between">
+                <div class="h-5 w-10 rounded-full bg-light-surface-container-high"></div>
+                <div class="h-5 w-24 rounded-full bg-light-surface-container-high"></div>
+              </div>
+              <div class="h-6 w-3/4 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-2.5 w-full rounded-full bg-light-surface-container-high"></div>
+              <div class="h-4 w-full rounded-sm bg-light-surface-container-high mt-auto"></div>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse h-56">
+              <div class="flex justify-between">
+                <div class="h-5 w-10 rounded-full bg-light-surface-container-high"></div>
+                <div class="h-5 w-20 rounded-full bg-light-surface-container-high"></div>
+              </div>
+              <div class="h-6 w-3/4 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-2.5 w-full rounded-full bg-light-surface-container-high"></div>
+              <div class="h-4 w-full rounded-sm bg-light-surface-container-high mt-auto"></div>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse h-56">
+              <div class="flex justify-between">
+                <div class="h-5 w-10 rounded-full bg-light-surface-container-high"></div>
+                <div class="h-5 w-24 rounded-full bg-light-surface-container-high"></div>
+              </div>
+              <div class="h-6 w-3/4 rounded-sm bg-light-surface-container-high"></div>
+              <div class="h-2.5 w-full rounded-full bg-light-surface-container-high"></div>
+              <div class="h-4 w-full rounded-sm bg-light-surface-container-high mt-auto"></div>
+            </div>
+          </div>
+
+          <!-- Table skeleton -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+            <div class="h-5 w-40 rounded-sm bg-light-surface-container-high"></div>
+            <div class="h-10 w-full rounded-sm bg-light-surface-container-high"></div>
+            <div class="h-10 w-full rounded-sm bg-light-surface-container-high"></div>
+            <div class="h-10 w-full rounded-sm bg-light-surface-container-high"></div>
+          </div>
+        </div>
+
+        <!-- Publish panel skeleton -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg animate-pulse">
+          <div class="h-6 w-32 rounded-sm bg-light-surface-container-high"></div>
+          <div class="h-11 w-full rounded-md bg-light-surface-container-high"></div>
+          <div class="h-4 w-48 rounded-sm bg-light-surface-container-high"></div>
+          <div class="h-11 w-full rounded-md bg-light-surface-container-high"></div>
+          <div class="h-4 w-40 rounded-sm bg-light-surface-container-high"></div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="view-empty" hidden class="py-16 flex items-center justify-center">
+        <div class="max-w-md w-full bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-high flex items-center justify-center text-light-on-surface-variant" aria-hidden="true">
+            <span class="material-symbols-outlined text-[24px]">hourglass_empty</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">No pulse yet — run the pipeline for this week</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Play Store reviews for the selected week have not been processed yet. Choose a previous week or run the weekly summary pipeline.
+            </p>
+          </div>
+          <button type="button" id="btn-back-latest" class="px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View latest validated week</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Confirmation Dialog: Google Doc -->
+    <dialog id="dialog-save-doc" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="dialog-doc-title" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-md w-full backdrop:bg-light-scrim/40">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <h2 id="dialog-doc-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Add this week&#39;s pulse to the Google Doc?</h2>
+        <button type="button" data-close-dialog="dialog-save-doc" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md">
+        <button type="button" data-close-dialog="dialog-save-doc" class="px-gutter-md py-2 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" id="confirm-save-doc" class="px-gutter-lg py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Confirmation Dialog: Gmail Draft -->
+    <dialog id="dialog-create-draft" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="dialog-draft-title" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg max-w-md w-full backdrop:bg-light-scrim/40">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <h2 id="dialog-draft-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Create a Gmail draft for this week? It will not be sent.</h2>
+        <button type="button" data-close-dialog="dialog-create-draft" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md">
+        <button type="button" data-close-dialog="dialog-create-draft" class="px-gutter-md py-2 rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="button" id="confirm-create-draft" class="px-gutter-lg py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const weekSelector = document.getElementById('week-selector');
+      const viewPulse = document.getElementById('view-pulse');
+      const viewSkeleton = document.getElementById('view-skeleton');
+      const viewEmpty = document.getElementById('view-empty');
+      const pageViewBtns = document.querySelectorAll('.page-view-btn');
+
+      const pillValid = document.getElementById('validation-pill-valid');
+      const pillFailed = document.getElementById('validation-pill-failed');
+      const publishValidationWarning = document.getElementById('publish-validation-warning');
+      const publishWeekLabel = document.getElementById('publish-week-label');
+
+      const btnSaveDoc = document.getElementById('btn-save-doc');
+      const btnSaveDocIcon = document.getElementById('btn-save-doc-icon');
+      const btnSaveDocLabel = document.getElementById('btn-save-doc-label');
+      const docStatusReady = document.getElementById('doc-status-ready');
+      const docStatusDone = document.getElementById('doc-status-done');
+      const docStatusError = document.getElementById('doc-status-error');
+      const btnRetryDoc = document.getElementById('btn-retry-doc');
+
+      const btnCreateDraft = document.getElementById('btn-create-draft');
+      const btnCreateDraftIcon = document.getElementById('btn-create-draft-icon');
+      const btnCreateDraftLabel = document.getElementById('btn-create-draft-label');
+      const draftStatusLocked = document.getElementById('draft-status-locked');
+      const draftStatusReady = document.getElementById('draft-status-ready');
+      const draftStatusDone = document.getElementById('draft-status-done');
+      const draftStatusError = document.getElementById('draft-status-error');
+      const btnRetryDraft = document.getElementById('btn-retry-draft');
+
+      const dialogSaveDoc = document.getElementById('dialog-save-doc');
+      const dialogCreateDraft = document.getElementById('dialog-create-draft');
+      const confirmSaveDoc = document.getElementById('confirm-save-doc');
+      const confirmCreateDraft = document.getElementById('confirm-create-draft');
+      const pubPreviewBtns = document.querySelectorAll('.pub-preview-btn');
+      const btnBackLatest = document.getElementById('btn-back-latest');
+
+      let validationPassed = true;
+      let docState = 'ready';   // ready | working | done | error
+      let draftState = 'locked'; // locked | ready | working | done | error
+
+      function setPageView(mode) {
+        viewPulse.hidden = mode !== 'pulse';
+        viewSkeleton.hidden = mode !== 'skeleton';
+        viewEmpty.hidden = mode !== 'empty';
+        pageViewBtns.forEach(btn => {
+          const active = btn.getAttribute('data-page-view') === mode;
+          btn.className = active
+            ? 'page-view-btn px-2.5 py-1 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change'
+            : 'page-view-btn px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change';
+        });
+      }
+
+      function renderPublishPanel() {
+        pillValid.hidden = !validationPassed;
+        pillFailed.hidden = validationPassed;
+        publishValidationWarning.hidden = validationPassed;
+
+        // Google Doc button & status
+        docStatusReady.hidden = true;
+        docStatusDone.hidden = true;
+        docStatusError.hidden = true;
+        btnSaveDocIcon.classList.remove('animate-spin-slow');
+
+        if (!validationPassed) {
+          btnSaveDoc.disabled = true;
+          btnSaveDocIcon.textContent = 'description';
+          btnSaveDocLabel.textContent = 'Save to Google Doc';
+        } else if (docState === 'ready') {
+          btnSaveDoc.disabled = false;
+          btnSaveDocIcon.textContent = 'description';
+          btnSaveDocLabel.textContent = 'Save to Google Doc';
+          docStatusReady.hidden = false;
+        } else if (docState === 'working') {
+          btnSaveDoc.disabled = true;
+          btnSaveDocIcon.textContent = 'progress_activity';
+          btnSaveDocIcon.classList.add('animate-spin-slow');
+          btnSaveDocLabel.textContent = 'Saving…';
+        } else if (docState === 'done') {
+          btnSaveDoc.disabled = true;
+          btnSaveDocIcon.textContent = 'check';
+          btnSaveDocLabel.textContent = 'Saved to Google Doc';
+          docStatusDone.hidden = false;
+        } else if (docState === 'error') {
+          btnSaveDoc.disabled = false;
+          btnSaveDocIcon.textContent = 'description';
+          btnSaveDocLabel.textContent = 'Save to Google Doc';
+          docStatusError.hidden = false;
+        }
+
+        // Gmail Draft button & status
+        draftStatusLocked.hidden = true;
+        draftStatusReady.hidden = true;
+        draftStatusDone.hidden = true;
+        draftStatusError.hidden = true;
+        btnCreateDraftIcon.classList.remove('animate-spin-slow');
+
+        if (!validationPassed) {
+          btnCreateDraft.disabled = true;
+          btnCreateDraftIcon.textContent = 'mail';
+          btnCreateDraftLabel.textContent = 'Create Gmail Draft';
+        } else if (docState !== 'done') {
+          btnCreateDraft.disabled = true;
+          btnCreateDraftIcon.textContent = 'mail';
+          btnCreateDraftLabel.textContent = 'Create Gmail Draft';
+          draftStatusLocked.hidden = false;
+        } else if (draftState === 'ready' || draftState === 'locked') {
+          btnCreateDraft.disabled = false;
+          btnCreateDraftIcon.textContent = 'mail';
+          btnCreateDraftLabel.textContent = 'Create Gmail Draft';
+          draftStatusReady.hidden = false;
+        } else if (draftState === 'working') {
+          btnCreateDraft.disabled = true;
+          btnCreateDraftIcon.textContent = 'progress_activity';
+          btnCreateDraftIcon.classList.add('animate-spin-slow');
+          btnCreateDraftLabel.textContent = 'Creating draft…';
+        } else if (draftState === 'done') {
+          btnCreateDraft.disabled = true;
+          btnCreateDraftIcon.textContent = 'check';
+          btnCreateDraftLabel.textContent = 'Gmail Draft Created';
+          draftStatusDone.hidden = false;
+        } else if (draftState === 'error') {
+          btnCreateDraft.disabled = false;
+          btnCreateDraftIcon.textContent = 'mail';
+          btnCreateDraftLabel.textContent = 'Create Gmail Draft';
+          draftStatusError.hidden = false;
+        }
+      }
+
+      function setPreviewActive(stateName) {
+        pubPreviewBtns.forEach(btn => {
+          const active = btn.getAttribute('data-pub-preview') === stateName;
+          btn.className = active
+            ? 'pub-preview-btn py-1 px-1.5 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant'
+            : 'pub-preview-btn py-1 px-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface';
+        });
+      }
+
+      pageViewBtns.forEach(btn => {
+        btn.addEventListener('click', () => setPageView(btn.getAttribute('data-page-view')));
+      });
+
+      weekSelector.addEventListener('change', (e) => {
+        const val = e.target.value;
+        publishWeekLabel.textContent = val;
+        if (val === '2026-W52') {
+          validationPassed = true;
+          setPageView('empty');
+          return;
+        }
+        setPageView('pulse');
+        validationPassed = val !== '2026-W50';
+        docState = 'ready';
+        draftState = 'locked';
+        setPreviewActive('ready');
+        renderPublishPanel();
+      });
+
+      btnBackLatest.addEventListener('click', () => {
+        weekSelector.value = '2026-W51';
+        publishWeekLabel.textContent = '2026-W51';
+        validationPassed = true;
+        docState = 'ready';
+        draftState = 'locked';
+        setPageView('pulse');
+        renderPublishPanel();
+      });
+
+      btnSaveDoc.addEventListener('click', () => {
+        if (!btnSaveDoc.disabled) dialogSaveDoc.showModal();
+      });
+
+      confirmSaveDoc.addEventListener('click', () => {
+        dialogSaveDoc.close();
+        docState = 'working';
+        renderPublishPanel();
+        setTimeout(() => {
+          docState = 'done';
+          draftState = 'ready';
+          renderPublishPanel();
+        }, 900);
+      });
+
+      btnCreateDraft.addEventListener('click', () => {
+        if (!btnCreateDraft.disabled) dialogCreateDraft.showModal();
+      });
+
+      confirmCreateDraft.addEventListener('click', () => {
+        dialogCreateDraft.close();
+        draftState = 'working';
+        renderPublishPanel();
+        setTimeout(() => {
+          draftState = 'done';
+          renderPublishPanel();
+        }, 900);
+      });
+
+      btnRetryDoc.addEventListener('click', () => {
+        docState = 'working';
+        renderPublishPanel();
+        setTimeout(() => {
+          docState = 'done';
+          draftState = 'ready';
+          renderPublishPanel();
+        }, 900);
+      });
+
+      btnRetryDraft.addEventListener('click', () => {
+        draftState = 'working';
+        renderPublishPanel();
+        setTimeout(() => {
+          draftState = 'done';
+          renderPublishPanel();
+        }, 900);
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-close-dialog');
+          document.getElementById(id).close();
+        });
+      });
+
+      pubPreviewBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const state = btn.getAttribute('data-pub-preview');
+          setPreviewActive(state);
+          if (!validationPassed) return;
+          if (state === 'ready') {
+            docState = 'ready';
+            draftState = 'locked';
+          } else if (state === 'working') {
+            docState = 'working';
+            draftState = 'locked';
+          } else if (state === 'done') {
+            docState = 'done';
+            draftState = 'done';
+          } else if (state === 'error') {
+            docState = 'error';
+            draftState = 'locked';
+          }
+          renderPublishPanel();
+        });
+      });
+
+      document.querySelectorAll('[data-theme-link]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-theme-link');
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-light-primary');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-light-primary'), 1400);
+        });
+      });
+
+      renderPublishPanel();
+    })();
+  </script>
+
+
+</body></html>

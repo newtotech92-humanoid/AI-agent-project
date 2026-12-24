@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groww-review-pulse"
+version = "0.1.0"
+description = "Turns public Google Play reviews of Groww into a weekly one-page pulse, published via Google Docs and Gmail MCP servers."
+readme = "docs/problemStatement.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "jinja2>=3.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.4",
+    "mcp>=1.0",
+    "tzdata>=2024.1",
+    "google-play-scraper>=1.2",
+]
+
+[project.optional-dependencies]
+ml = [
+    "sentence-transformers>=3.0",
+    "spacy>=3.7",
+]
+llm = [
+    "openai>=1.40",
+]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+pulse = "pulse.__main__:app"
+
+[tool.setuptools.packages.find]
+include = ["pulse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

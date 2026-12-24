@@ -1,0 +1,30 @@
+# Maps logical publish actions to concrete MCP tool names on the Google Workspace MCP server
+# (https://github.com/newtotech92-humanoid/mcp-server). Verified against its `list_tools`.
+#
+# Logical arguments used by the publisher:
+#   docs.append        -> document_id, content
+#   docs.find          -> query
+#   gmail.send         -> to, subject, body
+#   gmail.create_draft -> to, subject, body
+# Use `args` to rename them if a tool expects different names, `defaults` for fixed extras.
+actions:
+  docs.append:
+    server: google-workspace
+    tool: append_to_google_doc
+    defaults:
+      add_newline: true
+  # Only registered when the server runs with ENABLE_DRIVE_SEARCH=true.
+  docs.find:
+    server: google-workspace
+    tool: search_google_docs
+  gmail.send:
+    server: google-workspace
+    tool: send_gmail
+    defaults:
+      is_html: false
+  # Requires the gmail.compose scope on the server's refresh token.
+  gmail.create_draft:
+    server: google-workspace
+    tool: create_gmail_draft
+    defaults:
+      is_html: false

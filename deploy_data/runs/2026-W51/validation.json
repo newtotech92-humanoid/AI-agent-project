@@ -1,0 +1,31 @@
+{
+  "week": "2026-W51",
+  "passed": true,
+  "results": [
+    {
+      "name": "ThemeCountValidator",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "QuoteVerbatimValidator",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "ActionValidator",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "LengthValidator",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "PiiValidator",
+      "passed": true,
+      "errors": []
+    }
+  ]
+}

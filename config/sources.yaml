@@ -1,0 +1,41 @@
+# Public review sources. Only public data is allowed (no login-based scraping).
+
+# `python -m pulse fetch` downloads the public Play Store review listing (no login)
+# into fetch.out_dir. Reviewer names/avatars and developer replies are never saved.
+fetch:
+  langs: [en]
+  weeks: 12              # download the max window so any 8..12 week run is covered
+  max_reviews: 30000
+  pause_seconds: 1.0     # polite delay between pages
+  out_dir: data/raw/play
+
+sources:
+  # Files produced by `python -m pulse fetch`.
+  - name: play_public
+    type: play_export
+    enabled: true
+    path: data/raw/play
+    patterns: ["*_public_*.csv"]
+    encoding: auto
+    columns:
+      external_id: review_id
+      rating: rating
+      text: text
+      review_date: review_date
+      app_version: app_version
+    keep_extra: [thumbs_up, lang]
+
+  # Play Console review exports (if available). Console CSVs are UTF-16.
+  - name: play_console
+    type: play_export
+    enabled: true
+    path: data/raw/play
+    patterns: ["reviews_reviews_*.csv"]
+    encoding: auto
+    columns:
+      external_id: Review Link
+      rating: Star Rating
+      title: Review Title
+      text: Review Text
+      review_date: Review Last Update Date
+      app_version: App Version Name

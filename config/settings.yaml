@@ -1,0 +1,108 @@
+app:
+  name: Groww
+  play_package: com.nextbillion.groww
+  country: in
+  timezone: Asia/Kolkata
+
+window:
+  weeks: 10            # allowed 8..12
+
+clean:
+  min_words: 8         # discard reviews with fewer than 8 words
+  near_dedup_threshold: 0.95
+  use_ner: true        # use spaCy NER if installed, plus regex name patterns
+  english_only: true   # discard all non-English reviews
+  strip_emojis: true   # remove emojis from review text
+
+themes:
+  max_themes: 5        # hard cap, must be <= 5
+  top_n: 3
+  # Theme engine is fully local (no LLM). backend: auto | tfidf | sentence
+  # auto uses sentence-transformers if the [ml] extra is installed, else TF-IDF.
+  backend: auto
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  keyword_weight: 0.6        # weight of seed keyword hits vs. vector similarity
+  seed_anchor: 0.5           # how strongly centroids stay pinned to the seed prototype
+  refine_iters: 5            # seed-guided k-means refinement passes
+  min_reviews_for_refine: 30 # below this, assign by seed similarity only
+  min_similarity: 0.05       # below this, a review has no theme signal (rating fallback)
+  representatives: 10        # rating-stratified reviews nearest each centroid
+  description_keywords: 4    # top c-TF-IDF phrases used in each description
+  seeds:
+    - label: Trading, Orders & App Stability
+      description: Order execution, F&O and intraday trading, charts, lag, crashes and glitches.
+      keywords: [trade, trading, trader, order, orders, intraday, option, options, "f&o", fno,
+                 future, futures, chart, charts, stop loss, sl, target, gtt, execution, executed,
+                 lag, lagging, slow, crash, crashes, crashed, glitch, bug, bugs, hang, freeze,
+                 stuck, not working, not opening, loading, server, down, market open, delay,
+                 indicator, candle, scalping, square off, limit order, market order, position]
+    - label: Payments, Withdrawals & Charges
+      description: UPI and mandates, fund additions, withdrawals, settlements, brokerage and fees.
+      keywords: [payment, payments, upi, mandate, autopay, withdraw, withdrawal, withdrawn,
+                 refund, money, fund, funds, add money, balance, settlement, credited, debited,
+                 deducted, bank, transfer, charges, charge, charged, brokerage, fee, fees,
+                 hidden charges, dp charges, amc, gst, tax, deduction, wallet, pledge, margin]
+    - label: Customer Support & Resolution
+      description: Ticket handling, response delays, chat and phone support, unresolved complaints.
+      keywords: [support, customer support, customer care, customer service, service, care,
+                 helpline, ticket, tickets, complaint, complain, response, respond, reply,
+                 replied, resolve, resolved, unresolved, chat, call, calling, email, mail,
+                 executive, agent, contact, escalate, no response, help, helpless]
+    - label: Account, KYC & Login
+      description: Onboarding, KYC verification, OTP and login issues, account blocks and closure.
+      keywords: [account, kyc, verification, verify, verified, login, log in, logout, sign in,
+                 signup, sign up, otp, pin, password, mpin, aadhaar, pan, document, documents,
+                 onboarding, open account, account opening, blocked, block, frozen, freeze account,
+                 closure, close account, deactivate, nominee, profile, email change, mobile number,
+                 device, biometric, face, selfie, signature, esign]
+    - label: Investing Experience & UI (MF/SIP/IPO)
+      description: Mutual funds, SIPs, IPOs, stocks investing and an easy, beginner-friendly interface.
+      keywords: [mutual fund, mutual funds, mf, sip, sips, ipo, ipos, invest, investing,
+                 investment, investments, investor, portfolio, stocks, stock, shares, returns,
+                 beginner, beginners, easy, simple, user friendly, interface, ui, design,
+                 smooth, features, feature, best app, good app, nice app, great app,
+                 recommend, learning, new investors, dividend, etf, gold, watchlist]
+
+ranking:
+  weights:
+    share: 0.5
+    negativity: 0.3
+    growth: 0.2
+
+pulse:
+  max_words: 250
+  quotes: 3
+  actions: 3
+  max_action_words: 25
+  snippets_per_theme: 8      # redacted snippets per top theme sent to the LLM (5-12)
+  quote:
+    min_chars: 60
+    max_chars: 250
+    candidates: 40           # nearest-centroid reviews considered per theme
+
+publish:
+  doc_strategy: rolling      # rolling only: the MCP server can append but not create docs
+  doc_title: "Groww Weekly Review Pulse"
+  doc_id_env: PULSE_DOC_ID   # Google Doc ID or URL (create the doc once, by hand)
+  recipient_env: PULSE_RECIPIENT
+  email_mode: draft          # draft | send | off  (draft needs a gmail.create_draft tool)
+  subject_template: "Groww Weekly Review Pulse — {week}"
+
+llm:
+  provider: groq
+  base_url: https://api.groq.com/openai/v1   # OpenAI-compatible endpoint
+  api_key_env: GROQ_API_KEY                  # read from .env
+  model: openai/gpt-oss-120b
+  temperature: 0.2
+  max_retries: 2                 # re-asks with validation feedback
+  max_completion_tokens: 2048    # includes reasoning tokens
+  reasoning_effort: low          # low | medium | high (gpt-oss)
+  response_format: json_schema   # json_schema | json_object
+  timeout_seconds: 60
+  cache: true                    # cache responses in runs/.cache/llm/
+
+paths:
+  raw_dir: data/raw
+  runs_dir: runs
+  prompts_dir: prompts
+  templates_dir: templates

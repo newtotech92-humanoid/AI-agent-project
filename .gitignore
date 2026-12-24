@@ -1,0 +1,32 @@
+# Environment
+.env
+.venv/
+venv/
+.vercel/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+
+# Data (raw exports may contain PII; run artifacts are local only)
+data/raw/*
+!data/raw/play/
+data/raw/play/*
+!data/raw/play/.gitkeep
+runs/*
+!runs/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

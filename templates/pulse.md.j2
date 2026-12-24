@@ -1,0 +1,24 @@
+{#- trim_blocks is on: a block tag at the end of a line eats that newline. -#}
+# {{ title }} — Week {{ week }} ({{ period_label }})
+
+Based on {{ "{:,}".format(stats.reviews) }} Play Store reviews ({{ window_label }}) · Avg rating: {{ "%.1f"|format(stats.avg_rating) }}★{% if stats.avg_rating_delta is not none %} (Δ {{ delta_label }}){% endif %}
+
+
+## Top Themes
+
+{% for t in themes %}
+{{ loop.index }}. **{{ t.label }}** — {{ "%.0f"|format(t.share * 100) }}% of reviews, {{ "%.1f"|format(t.avg_rating) }}★{% if t.description %} — {{ t.description }}{% endif %}
+
+{% endfor %}
+
+## What Users Said
+
+{% for q in quotes %}
+- "{{ q.text }}" — ★{{ q.rating }}, Play Store
+{% endfor %}
+
+## Action Ideas
+
+{% for a in actions %}
+{{ loop.index }}. {{ a.text }} ({{ a.refs }})
+{% endfor %}

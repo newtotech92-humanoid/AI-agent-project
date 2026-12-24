@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "google-workspace": {
+      "transport": "http",
+      "url": "https://google-workspace-mcp-1hcm.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_API_KEY}"
+      },
+      "timeout_seconds": 90,
+      "connect_retries": 3
+    }
+  }
+}
